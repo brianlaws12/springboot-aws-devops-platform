@@ -1,0 +1,83 @@
+# =============================================================================
+# OS & Editor / IDE artifacts
+# =============================================================================
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+*.code-workspace
+.project
+.classpath
+.settings/
+.factorypath
+.springBeans
+
+# =============================================================================
+# Secrets, keys, and local environment files
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+*.cer
+credentials.json
+service-account*.json
+
+# =============================================================================
+# Application: Maven, Java, Spring Boot (scoped to application/)
+# =============================================================================
+application/target/
+**/target/
+application/.mvn/timing.properties
+application/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.log
+*.ear
+*.war
+*.nar
+*.jar
+!application/src/**/*.jar
+*.zip
+*.tar.gz
+hs_err_pid*
+replay_pid*
+
+# =============================================================================
+# Infrastructure: Terraform (scoped to infrastructure/terraform/)
+# =============================================================================
+infrastructure/terraform/**/.terraform/
+infrastructure/terraform/**/.terraform.lock.hcl
+infrastructure/terraform/**/*.tfstate
+infrastructure/terraform/**/*.tfstate.*
+infrastructure/terraform/**/crash.log
+infrastructure/terraform/**/crash.*.log
+infrastructure/terraform/**/*override.tf
+infrastructure/terraform/**/*override.tf.json
+infrastructure/terraform/**/*_override.tf
+infrastructure/terraform/**/*_override.tf.json
+infrastructure/terraform/**/*.tfvars
+!infrastructure/terraform/**/*.example.tfvars
+!infrastructure/terraform/**/*.tfvars.example
+infrastructure/terraform/**/terraform.rc
+infrastructure/terraform/**/.terraformrc
+
+# =============================================================================
+# Docker / build scratch files
+# =============================================================================
+*.dockerignore.bak
+docker-compose.override.yml
