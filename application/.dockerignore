@@ -1,0 +1,12 @@
+deploy.sh
+.gitattributes
+.gitignore
+.idea
+.mvn
+mvnw
+mvnw.cmd
+pom.xml
+src/
+*.md
+target/*
+!target/awsdevopsproject-0.0.1-SNAPSHOT.jar

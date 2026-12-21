@@ -13,12 +13,16 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 @WebMvcTest(MainController.class)
 public class MainControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @Test
     void rootEndpoint_returnsAppInfo() throws Exception {
@@ -43,14 +47,17 @@ public class MainControllerTest {
         String body = mockMvc.perform(get("/api/status"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("RUNNING"))
-                .andExpect(jsonPath("$.timestamp").isNotEmpty())
                 .andReturn()
                 .getResponse()
                 .getContentAsString();
 
+        JsonNode root = objectMapper.readTree(body); // inject or instantiate ObjectMapper
+        String timestampText = root.path("timestamp").asString();
+
         // Quick sanity check if you want to parse timestamp with Jackson/regex in a helper
         assertThat(body).contains("\"RUNNING\"");
         assertThat(Instant.now()).isAfterOrEqualTo(before);
+        assertThat(Instant.parse(timestampText)).isNotNull();
     }
 
     @Test
